@@ -1,0 +1,55 @@
+#include <stdio.h>
+// Función para potencia
+float potencia(float base, int exponente) {
+   float resultado = 1;
+   for (int i = 0; i < exponente; ++i) {
+       resultado *= base;
+   }
+   return resultado;
+}
+int main() {
+   float x, y, resultado;
+   char op;
+   int valido = 1;
+   // Solicitar operación y operandos al usuario
+   printf("Ingrese la operación (+, -, *, /, ^): ");
+   scanf(" %c", &op);
+   printf("Ingrese el primer número: ");
+   scanf("%f", &x);
+   printf("Ingrese el segundo número: ");
+   scanf("%f", &y);
+   // Seleccionar operación
+   switch (op) {
+       case '+':
+           resultado = x + y;
+           break;
+       case '-':
+           resultado = x - y;
+           break;
+       case '*':
+       case 'x': // También acepta 'x'
+           resultado = x * y;
+           break;
+       case '/':
+           if (y != 0) {
+               resultado = x / y;
+           } else {
+               printf("Error: División por cero no permitida.\n");
+               valido = 0;
+           }
+           break;
+       case '^':
+           resultado = potencia(x, (int)y);
+           break;
+       default:
+           printf("Operación no válida.\n");
+           valido = 0;
+   }
+   
+   
+   // Mostrar el resultado si la operación es válida
+   if (valido) {
+       printf("El resultado es: %.2f\n", resultado);
+   }
+   return 0;
+}
